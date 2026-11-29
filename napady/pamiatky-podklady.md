@@ -2314,3 +2314,54 @@ https://commons.wikimedia.org/wiki/File:Grassalkovich_Palace_-_view_from_gardens
 1. Koncové (šikmé) fasády – čelné fotky zo Štefánikovej a z Banskobystrickej.
 2. Presný tvar a hĺbka portiku (rohy, bočné oblúky prejazdu) – šikmé fotky zo západu a z východu čestného dvora.
 3. Severná strana striech a komíny – pohľad z vyššej budovy nad záhradou.
+
+## Apponyiho palác – Radničná 1 (29. 11. 2026)
+
+Model: `tools/blender/presne/apponyi.py` (spustenie cez `tools/blender/presne_blender.py -- apponyiho-palac`).
+Spoľahlivosť: **V** = vysoká, **S** = stredná, **N** = nízka. Fotky z Wikimedia Commons sa len prezreli, do repozitára
+nejdú. Výkresy ani čelné fotky fasády sa nenašli. Bez Google Maps/Earth/Street View.
+
+### História a skladba
+- Na mieste dvoch stredovekých domov; po 1715 palác grófa Nádasdyho, 1750 kúpa Apponyiovcami, **1761–1762 rokoková
+  prestavba** pre grófa Juraja Apponyiho (architekt neznámy, staršia literatúra uvádza F. A. Hillebrandta). 1867 kúpa
+  mestom (do kartuše nad bránou doplnený mestský erb), 1867 a 1911 zbúrané dvorové krídla – dnes tvar L. Obnova
+  2004–2008, odvtedy Múzeum mesta Bratislavy (https://sk.wikipedia.org/wiki/Aponiho_pal%C3%A1c,
+  https://en.wikipedia.org/wiki/Old_Town_Hall_(Bratislava), resumé revue Pamiatky a múzeá 1/2009
+  http://web.archive.org/web/20130130061721/http://www.snm.sk/?resumee-4,
+  https://spectator.sme.sk/politics-and-society/c/reconstructed-apponyi-palace-reopened). **V/S**
+- OSM: relácia **21996513**. Jediná uličná fasáda (~40 m) do Radničnej na JZ, dvakrát sa láme podľa krivky ulice;
+  na SZ nadväzuje Stará radnica, na JV nárožný dom Laurinská 1, na SV nádvorie uzavreté spojovacím traktom radnice
+  (1911–12). **V**
+- Lokálna sústava: začiatok = SZ nárožie fasády, **u** pozdĺž fasády na JV (azimut 140°), **v** do bloku na SV.
+
+### Výšky – laser ÚGKK (DMP 2.0 / DMR, INSPIRE WMS https://inspirews.skgeodesy.sk/geoserver/el_dsm/ows)
+Mriežka 1 m (2 600 bodov) a terén po 3 m. Nula = dlažba Radničnej pred stredom fasády (≈ 138,45 m v hodnotách služby
+po odčítaní 43,8); ulica klesá od SZ (+0,25) k JV (−0,25 m). Laser je oproti obrysu OSM posunutý ~1,5 m na JZ, preto
+steny modelu ostávajú podľa OSM (kvôli uliciam a susedom z dlaždíc) a z lasera sú len výšky.
+
+| prvok | výška | istota |
+|---|---|---|
+| hlavná rímsa uličnej fasády | ~13,6 m | V |
+| hrebeň sedlovej strechy (v strede traktu) | ~20,9 m | V |
+| komíny na hrebeni | ~22 m | S |
+| strecha pri Laurinskej (nižší sused) | ~15–17 m | S |
+
+### Fasáda (fotky https://commons.wikimedia.org/wiki/Category:Apponyi_Palace_in_Bratislava ,
+https://commons.wikimedia.org/wiki/File:Apponyiho_pal%C3%A1c_Bratislava.jpg ,
+https://commons.wikimedia.org/wiki/File:COA_Bratislava-Apponyi_palace.jpg ,
+https://commons.wikimedia.org/wiki/File:Bratislava_Old_Town_Hall_View_SE.jpg)
+- 3 podlažia, **12 osí v troch úsekoch po 4** (zlomy so zvodmi), bez rizalitu; lomená biela (#ECE8DC), článkovanie
+  v tom istom tóne, sivobéžový kamenný sokel. **V** (počet osí **S**)
+- Prízemie s pásovou bosážou a obdĺžnikovými oknami, výrazná kordónová rímsa. **V**
+- **Portál** na 2. osi od Starej radnice: polkruhový vjazd s archivoltou a kľúčom, pilastre na vysokých podstavcoch,
+  kladie so segmentovo zdvihnutou rímsou, rokajová kartuša s mestským erbom, tmavozelené vráta. **V**
+- 1. poschodie: vysoké okná v šambránach s uchami, parapetné zrkadlá s kvapkami, rokokové koruny dvoch typov
+  (oblúková s rokajovou kartušou, nižšia lomená) kryté tmavosivým plechom. 2. poschodie: menšie okná, parapet
+  na troch kvádrikoch, lambrekýn so špicatým okrajom. **V/S**
+- Strecha sedlová, červenohnedá bobrovka (#9A5038), malé sedlové vikiere do ulice (jeden väčší nad stredným
+  úsekom – laser), biele komíny na hrebeni v skupinách 3 + 2. **S**
+
+### Čo chýba (aké fotky by pomohli)
+1. Čelná séria fotiek fasády z protiľahlého chodníka (os po osi) – presné osi a zlomy.
+2. Fotky z veže Starej radnice na JV a V – konce strechy, vikiere a komíny.
+3. Fotky nádvoria zo všetkých štyroch strán – dvorové fasády paláca.

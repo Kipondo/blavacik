@@ -841,6 +841,16 @@ dlaždíc sú vyriešené v nej); po zlúčení do `main` pribudli:
   5 stožiarov s vlajkami a svetlá dlažba dvora. Model sa kladie na dlažbu čestného dvora pred portikom (záhrada je
   o 1,1 m nižšie). Podklady: `napady/pamiatky-podklady.md` („Grasalkovičov palác“), kontrola
   `grassalkovic-presny-model`.
+- **Apponyiho palác – presný model** (29. 11.; `tools/blender/presne/apponyi.py`,
+  `blender -b --factory-startup -P tools/blender/presne_blender.py -- apponyiho-palac`): pôdorys z OSM, výšky z laserového
+  skenovania ÚGKK – trojpodlažné uličné krídlo do Radničnej s rímsou ~13,6 m a sedlovou strechou z červenohnedej
+  bobrovky (hrebeň ~20,9 m, vikiere, biele komíny 3 + 2), konce strechy opreté o susedov. Rokoková fasáda v lomenej
+  bielej po obnove 2004–2008: **12 osí v troch zalomených úsekoch** podľa krivky ulice (zvody v zlomoch), prízemie
+  s pásovou bosážou, **polkruhový portál** na 2. osi od Starej radnice s pilastrami, zdvihnutou rímsou a rokajovou
+  kartušou s mestským erbom, tmavozelené vráta; piano nobile s oknami s uchami a dvoma typmi rokokových korún
+  (oblúková s kartušou, lomená) krytých plechom, 2. poschodie s lambrekýnmi v parapetoch; dvorová fasáda do nádvoria.
+  Model sa kladie na dlažbu Radničnej pred stredom fasády. Podklady: `napady/pamiatky-podklady.md`
+  („Apponyiho palác“), kontrola `apponyi-presny-model`.
 - **LOD2 strechy, stromy a detailný terén z lasera v širšom centre, v Mlynskej doline, na Nivách a v Petržalke**
   (#53, #64; noc 22. 11.): predtým len 11 dlaždíc (výrez Starého Mesta a Mlynská dolina), teraz **96** – Staré Mesto
   od Palisád po Landererovu a od Hlavnej stanice po Dunaj, Karlova Ves – Mlynská dolina – Družba, Mlynské nivy – Nivy –
@@ -1505,8 +1515,8 @@ dlaždíc sú vyriešené v nej); po zlúčení do `main` pribudli:
   oblúkov arkád, fasády južného krídla a severná strana v Kostolnej, pri Primaciálnom paláci strana do Uršulínskej,
   zadné fasády a presná ružová, pri Jezuitskom kostole východný koniec a južná strana strechy, pri Františkánskom
   kostole spodná časť veže a presný polygón záveru, pri Mirbachovom paláci severná štítová stena a farba nádvoria po
-  obnove 2026, pri Grasalkovičovom paláci koncové (šikmé) fasády a tvar portiku (chýbajú fotky –
-  `napady/pamiatky-podklady.md`).
+  obnove 2026, pri Grasalkovičovom paláci koncové (šikmé) fasády a tvar portiku, pri Apponyiho paláci presné osi
+  a zlomy fasády a dvorové fasády (chýbajú fotky – `napady/pamiatky-podklady.md`).
 - Pri ďalšom pregenerovaní dlaždíc (`tools/mesto/`) pribudne `typOsm` – triedenie budov bude presnejšie (dnes ~60 % budov
   má v OSM len `building=yes` a typ sa háda z pôdorysu).
 - Cesty ako plochy podľa skutočného tvaru (námestia, pešie zóny, podchody, zastávky; OSM `area:highway` v Bratislave

@@ -1,10 +1,11 @@
 # Presné modely vybraných pamiatok (noc 22. 11.): Slavín, Modrý kostolík; 26. 11.: historická budova SND, Reduta,
 # Dóm sv. Martina, Stará radnica; 27. 11.: Primaciálny palác, Jezuitský a Františkánsky kostol, Mirbachov palác;
-# 28. 11.: Grasalkovičov palác. Prepíšu assets/pamiatky/sm-<kľúč>.glb.gz, záznamy v data/mapa/pamiatky.json
-# aj obrysy (kolízie) ostávajú. Postup a zdroje sú v hlavičke každého súboru v tools/blender/presne/.
+# 28. 11.: Grasalkovičov palác; 29. 11.: Apponyiho palác. Prepíšu assets/pamiatky/sm-<kľúč>.glb.gz, záznamy
+# v data/mapa/pamiatky.json aj obrysy (kolízie) ostávajú. Postup a zdroje sú v hlavičke každého súboru
+# v tools/blender/presne/.
 # Spustenie: python3 tools/blender/presne_blender.py [slavin] [modry-kostolik] [snd] [reduta] [dom-sv-martina]
 #             [stara-radnica] [primacialny-palac] [jezuitsky-kostol] [frantiskansky-kostol] [mirbachov-palac]
-#             [grasalkovicov-palac]
+#             [grasalkovicov-palac] [apponyiho-palac]
 
 import json
 import os
@@ -16,7 +17,7 @@ import bpy  # noqa: E402
 from veze import uloz, z_hry, ccw  # noqa: E402
 from historicke.budova import nacitaj  # noqa: E402
 from presne import slavin, modry_kostolik, snd, reduta, dom, radnica, primacialny, jezuiti, frantiskani  # noqa: E402
-from presne import mirbach, grassalkovic  # noqa: E402
+from presne import mirbach, grassalkovic, apponyi  # noqa: E402
 
 KOREN = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -34,7 +35,7 @@ def bez_konca(b):
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 for kluc in ARGS or ['slavin', 'modry-kostolik', 'snd', 'reduta', 'dom-sv-martina', 'stara-radnica', 'primacialny-palac',
                          'jezuitsky-kostol', 'frantiskansky-kostol', 'mirbachov-palac',
-                         'grasalkovicov-palac']:
+                         'grasalkovicov-palac', 'apponyiho-palac']:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     subor = f'sm-{kluc}'
     i = info(subor)
@@ -86,6 +87,10 @@ for kluc in ARGS or ['slavin', 'modry-kostolik', 'snd', 'reduta', 'dom-sv-martin
         # na dlažbu čestného dvora pred portikom (záhrada je o 1,1 m nižšie)
         G, H = grassalkovic.postav()
         i['zakladnaBod'] = grassalkovic.ZAKLADNA_BOD
+    elif kluc == 'apponyiho-palac':
+        # obrys z OSM (relácia 21996513) ostáva pre kolízie; model sa kladie na dlažbu Radničnej pred stredom fasády
+        G, H = apponyi.postav()
+        i['zakladnaBod'] = apponyi.ZAKLADNA_BOD
     else:
         raise SystemExit(f'neznáma pamiatka {kluc}')
     uloz(G, subor, obrysy, H, info={k: v for k, v in i.items() if k not in ('obrysy', 'vyska')}, minimum=0.72, vzdialenost=2.5)
