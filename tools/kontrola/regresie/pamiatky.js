@@ -395,4 +395,27 @@ export const kontrolyPamiatok = [
       return { skontrolovane: 1, chyby };
     },
   },
+  {
+    id: 'apponyi-presny-model',
+    popis: 'Apponyiho palác: presný model podľa prieskumu a lasera (rímsa ~13,6 m, hrebeň ~20,9 m, komíny ~22 m, '
+      + 'fasáda s 12 osami v troch zalomených úsekoch, portál s erbom) sa kladie na dlažbu Radničnej pred stredom fasády',
+    oprava: 'feature/apponyiho-palac-presne – tools/blender/presne/apponyi.py, tools/blender/presne_blender.py',
+    tolerancia: 0,
+    async spusti() {
+      const chyby = [];
+      const r = await fetch('assets/pamiatky/sm-apponyiho-palac.json');
+      if (!r.ok) return { skontrolovane: 0, chyby: [{ text: 'chýba assets/pamiatky/sm-apponyiho-palac.json' }] };
+      const info = await r.json();
+      const o = info.obrysy ?? [];
+      if (!(info.vyska > 20.5 && info.vyska < 23.5)) chyby.push({ text: `výška ${info.vyska} m – komíny majú byť ~22 m nad dlažbou` });
+      if (!o.some((b) => vnutri(0, 0, b))) chyby.push({ text: 'stred paláca nie je v obryse modelu' });
+      const zb = info.zakladnaBod;
+      if (!Array.isArray(zb)) chyby.push({ text: 'chýba zakladnaBod – model by sa položil na najnižší bod pod obrysom' });
+      // fasáda sa obracia na JZ do Radničnej: bod je juhozápadne od stredu, mimo obrysu
+      else if (o.some((b) => vnutri(zb[0], zb[1], b)) || zb[0] > 0 || zb[1] < 0 || Math.hypot(zb[0], zb[1]) > 25) {
+        chyby.push({ text: `zakladnaBod [${zb}] nie je na dlažbe Radničnej pred fasádou` });
+      }
+      return { skontrolovane: 1, chyby };
+    },
+  },
 ];
